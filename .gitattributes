@@ -1,0 +1,3 @@
+# Kielitilasto: HTML-dokumentaatio ja CSS-tyylit eivät ole projektin pääkieli
+*.html linguist-detectable=false
+*.css linguist-detectable=false

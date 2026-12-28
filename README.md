@@ -97,7 +97,6 @@ GitHub → *Settings → Secrets and variables → Actions*:
 | `SERVER_HOST` | secret | `195.148.21.16` |
 | `DEPLOY_ENABLED` | variable | `true` (turns on the deploy job once the server is ready) |
 
-## Deployment
 
 ## Deployment
 
@@ -113,7 +112,6 @@ sudo bash deploy/deploy.sh "$(sudo git rev-parse HEAD)"
 
 Manual check on the server:
 
-Manual check on the server:
 
 ```bash
 systemctl status viikko5 ollama --no-pager

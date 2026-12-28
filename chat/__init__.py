@@ -102,6 +102,7 @@ def create_app(store=None, llm=None, revision=None, app_root=APP_ROOT):
             try:
                 messages = store.get_messages(session_id)
             except StoreError:
+                app.logger.exception("Could not load the conversation for the front page")
                 error = "The conversation history could not be loaded."
         response = app.make_response(render_template("index.html", messages=messages, error=error))
         if is_new:
@@ -125,11 +126,13 @@ def create_app(store=None, llm=None, revision=None, app_root=APP_ROOT):
         try:
             history = [] if is_new else store.get_messages(session_id, limit=HISTORY_FOR_MODEL)
         except StoreError:
+            app.logger.exception("Could not read the chat history")
             return jsonify(error="Database error."), 500
 
         try:
             reply = llm.chat(history + [{"role": "user", "content": text}])
         except LLMError:
+            app.logger.exception("The language model did not answer")
             return jsonify(error="The language model did not answer. Try again."), 502
 
         try:
@@ -138,6 +141,7 @@ def create_app(store=None, llm=None, revision=None, app_root=APP_ROOT):
                 [{"role": "user", "content": text}, {"role": "assistant", "content": reply}],
             )
         except StoreError:
+            app.logger.exception("Could not save the new messages")
             return jsonify(error="Database error."), 500
 
         response = jsonify(reply=reply)

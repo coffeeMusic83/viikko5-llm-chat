@@ -14,12 +14,12 @@
       <span class="dot" style="background:var(--pink)"></span>
       <span class="dot" style="background:var(--orange)"></span>
       <span class="dot" style="background:var(--purple)"></span>
-      viikko5@heidilinux: /opt/viikko5/app
+      viikko5@chatserver: /opt/viikko5/app
     </div>
     <div class="term-body mono">
-      <div><span class="prompt">viikko5@heidilinux:~$</span> gunicorn wsgi:app</div>
+      <div><span class="prompt">viikko5@chatserver:~$</span> gunicorn wsgi:app</div>
       <h1>Week 5: Self-hosted LLM chat</h1>
-      <div class="muted">A web chat with a language model running on this cPouta server. Deployed automatically with GitHub Actions.</div>
+      <div class="muted">A web chat with a language model running on my own home server. Tested automatically with GitHub Actions.</div>
       <div style="margin-top:12px">
         <span class="badge">MODEL: {{ model }}</span>
         <span class="badge green">COMMIT: {{ short_revision }}</span>
@@ -56,7 +56,7 @@
     <a href="{{ url_for('health') }}">/viikko5/health</a>
   </div>
 
-  <footer>Nginx → Gunicorn → Flask → Ollama + MariaDB · Ubuntu 26.04 LTS · CSC cPouta · Week 5 · commit {{ short_revision }}</footer>
+  <footer>Nginx → Gunicorn → Flask → Ollama + MariaDB · Ubuntu 26.04 LTS · Home server · Week 5 · commit {{ short_revision }}</footer>
 </div>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>

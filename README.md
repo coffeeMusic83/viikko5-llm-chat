@@ -1,11 +1,18 @@
 # Week 5: CI/CD pipeline and a self-hosted LLM chat
 
-A web chat where users talk to a language model that runs on my own CSC cPouta server (server A).
-Every push to `main` is linted, tested and deployed automatically with GitHub Actions.
+A web chat with a language model that runs on my own hardware, without any external AI service.
+I first built it on a CSC cPouta cloud server and then moved it to a home server running Ubuntu Server.
 
-- Chat: http://195.148.21.16/viikko5/
-- Documentation: http://195.148.21.16/viikko5/docs
-- Health: http://195.148.21.16/viikko5/health (returns the commit SHA of the running version)
+![Chat with the language model](docs/chat.png)
+
+**What I did**
+
+- Built the chat with Python (Flask) and stored the conversations in MariaDB
+- Automated linting and tests with GitHub Actions
+- Hardened the server: firewall, services that listen only on localhost, a separate user for the app and a database user with minimal rights
+- Limited requests per IP address in Nginx, so one visitor cannot overload the model
+
+The server is in my home network and is not open to the internet yet.
 
 ```
 Browser → Nginx :80 (location /viikko5/) → Gunicorn + Flask 127.0.0.1:8005 (user viikko5)
@@ -92,9 +99,19 @@ GitHub → *Settings → Secrets and variables → Actions*:
 
 ## Deployment
 
-Push to `main`. The workflow runs ruff and pytest; if they pass, the deploy job copies the code with
-rsync, runs `sudo /usr/local/sbin/viikko5-deploy <sha>` and checks that `/viikko5/health` returns the
-new SHA. A failing test or a failing health check makes the run red and nothing is deployed.
+## Deployment
+
+GitHub Actions runs ruff and pytest on every push. The automatic deploy job was used with the cPouta server
+and is now turned off (`DEPLOY_ENABLED` = `false`). The home server fetches new versions itself, so GitHub
+needs no access to my home network:
+
+```bash
+cd /home/deploy/incoming/viikko5
+sudo git pull
+sudo bash deploy/deploy.sh "$(sudo git rev-parse HEAD)"
+```
+
+Manual check on the server:
 
 Manual check on the server:
 

@@ -14,12 +14,12 @@
       <span class="dot" style="background:var(--pink)"></span>
       <span class="dot" style="background:var(--orange)"></span>
       <span class="dot" style="background:var(--purple)"></span>
-      ubuntu@heidilinux: ~/viikko5
+      viikko5@chatserver: ~/viikko5
     </div>
     <div class="term-body mono">
-      <div><span class="prompt">ubuntu@heidilinux:~$</span> cat viikko5/README.md</div>
+      <div><span class="prompt">viikko5@chatserver:~$</span> cat viikko5/README.md</div>
       <h1>Week 5: CI/CD Pipeline &amp; LLM Chat</h1>
-      <div class="muted">Every push to main is linted, tested and deployed to this server automatically.</div>
+      <div class="muted">Documentation of the course version, which ran on a CSC cPouta server until the end of 2026.</div>
       <div style="margin-top:12px">
         <span class="badge">GITHUB ACTIONS</span>
         <span class="badge green">RUNNING {{ short_revision }}</span>
@@ -27,13 +27,19 @@
     </div>
   </div>
 
+  <div class="card" style="margin-top:24px">
+    <strong>The chat now runs on my home server.</strong> This page describes the original course version. The biggest changes:
+    the automatic deployment is turned off, the home server fetches new versions itself, and requests are limited per IP address.
+    <a href="{{ repo_url }}/blob/main/docs/home-server.md">Read about the move</a>.
+  </div>
+
   <h2><span>00</span>Links</h2>
   <div class="card">
     <ul>
-      <li>Chat: <a href="{{ url_for('index') }}">{{ public_url }}</a></li>
+      <li>Chat: <a href="{{ url_for('index') }}">front page</a></li>
       <li>Repository: <a href="{{ repo_url }}">{{ repo_url }}</a> (workflow runs on the <a href="{{ repo_url }}/actions">Actions tab</a>)</li>
       <li>Health endpoint: <a href="{{ url_for('health') }}">/viikko5/health</a> – returns the commit SHA of the running version (now <code>{{ revision }}</code>)</li>
-      <li>Earlier weeks keep working at their own URLs: <a href="/">/</a>, <a href="/viikko2/">/viikko2/</a>, <a href="/viikko3/">/viikko3/</a></li>
+      <li>Earlier weeks: <a href="https://github.com/coffeeMusic83/Linux-Administration">Linux-Administration</a> on GitHub</li>
     </ul>
   </div>
 
@@ -217,7 +223,7 @@
        CPU-only server, but its answers have to be checked.</p>
   </div>
 
-  <footer>Served by Nginx + Gunicorn on server A · Ubuntu 26.04 LTS · CSC cPouta · Week 5 · commit {{ short_revision }}</footer>
+  <footer>Nginx + Gunicorn · Ubuntu 26.04 LTS · Home server · Week 5 · commit {{ short_revision }}</footer>
 </div>
 </body>
 </html>

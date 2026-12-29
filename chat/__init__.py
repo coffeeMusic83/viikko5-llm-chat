@@ -18,7 +18,6 @@ MAX_MESSAGE_CHARS = 2000
 HISTORY_FOR_MODEL = 20
 
 APP_ROOT = Path(__file__).resolve().parent.parent
-PUBLIC_URL = "http://195.148.21.16/viikko5/"
 REPO_URL = "https://github.com/coffeeMusic83/viikko5-llm-chat"
 
 EVIDENCE_FILES = [
@@ -88,7 +87,6 @@ def create_app(store=None, llm=None, revision=None, app_root=APP_ROOT):
             "short_revision": rev[:7],
             "model": app.config["MODEL_NAME"],
             "repo_url": REPO_URL,
-            "public_url": PUBLIC_URL,
         }
 
     @app.get("/")

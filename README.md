@@ -96,9 +96,9 @@ GitHub → *Settings → Secrets and variables → Actions*:
 | Name | Type | Value |
 |---|---|---|
 | `SSH_PRIVATE_KEY` | secret | contents of `~/gha_deploy` (then delete the file from the server) |
-| `SSH_KNOWN_HOSTS` | secret | `195.148.21.16 ` + contents of `/etc/ssh/ssh_host_ed25519_key.pub` |
-| `SERVER_HOST` | secret | `195.148.21.16` |
-| `DEPLOY_ENABLED` | variable | `true` (turns on the deploy job once the server is ready) |
+| `SSH_KNOWN_HOSTS` | secret | `<server IP> ` + contents of `/etc/ssh/ssh_host_ed25519_key.pub` |
+| `SERVER_HOST` | secret | `<server IP>` |
+| `DEPLOY_ENABLED` | variable | `true` turns on the deploy job (now `false`) |
 
 
 ## Deployment

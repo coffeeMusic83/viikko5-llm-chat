@@ -13,6 +13,9 @@ I first built it on a CSC cPouta cloud server and then moved it to a home server
 - Limited requests per IP address in Nginx, so one visitor cannot overload the model
 
 The server is in my home network and is not open to the internet yet.
+Read how I moved it and what I learned: [Moving the chat from the cloud to a home server](docs/home-server.md)
+
+I built this as a course project, using guides and an AI assistant.
 
 ```
 Browser → Nginx :80 (location /viikko5/) → Gunicorn + Flask 127.0.0.1:8005 (user viikko5)
